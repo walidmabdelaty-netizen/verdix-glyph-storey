@@ -3,5 +3,5 @@
 # This requests review; it does not by itself block merging.
 # Required code-owner approval must be enforced separately by repository rules.
 
-/* @walidmabdelaty-netizen
+* @walidmabdelaty-netizen
 /.github/CODEOWNERS @walidmabdelaty-netizen
