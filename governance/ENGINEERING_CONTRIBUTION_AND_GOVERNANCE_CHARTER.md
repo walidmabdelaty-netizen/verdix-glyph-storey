@@ -1,9 +1,9 @@
 # VERDIX — UNIVERSAL ENGINEERING CONTRIBUTION & GOVERNANCE CHARTER
 
 **Document ID:** VG-ECG-002  
-**Version:** 1.0  
+**Version:** 1.1  
 **Issue Date:** 2026-11-21  
-**Status:** Project Owner Approved  
+**Status:** Project Owner Approved — Amendment 1.1  
 **Project / Portfolio:** Verdix Glyph and the Verdix repositories in which this charter is published  
 **Document Classification:** Repository-Level Engineering Governance Standard  
 **Applicability:** Every authorized human or AI engineering contributor, reviewer, agent, contractor, or automation identity
@@ -196,6 +196,82 @@ Repository-specific requirements, security controls, applicable platform terms, 
 The project owner is responsible for interpreting, approving exceptions to, and amending this charter. Exceptions must be explicit, limited in scope, and recorded. Silence, ambiguity, or technical capability must never be treated as approval.
 
 Amendments must preserve traceable history and must not silently erase prior versions or material governance decisions.
+
+
+## 14. Human Accountability and AI Delegation Records
+
+For project governance purposes, **Walid Mohamed Ali Abdel Aty, as Project Owner, retains final human decision authority and accepts project-level responsibility for project scope, assignments, approvals, repository governance, acceptance, and release decisions**. No AI system or automated identity may displace that authority.
+
+This governance allocation records the Project Owner's stated responsibility. It does not purport to determine, transfer, waive, or conclusively allocate any statutory, contractual, or third-party legal liability. Questions of legal responsibility remain subject to applicable law and competent legal determination.
+
+AI systems and automated agents do not receive independent project decision authority merely because they can produce work or access a tool. For each authorized state-changing operation performed by an AI system, agent, bot, or automation identity, the available record must identify:
+
+- The AI provider and product/model or the automation service and version, where available.
+- The acting service, app, bot, or account identity.
+- The human who requested and authorized the operation, and the human operational principal responsible for granting the access.
+- The credential or token identity/owner and authorized scope, without recording or exposing the credential secret.
+- The repository, branch, paths, operation, date/time, and authorization reference.
+- The resulting commit, artifact, or external-operation identifier and the verification performed.
+
+Where any identity or detail cannot be established, it must be recorded as unknown or unavailable rather than inferred. Attribution to a contributor remains attached to the work and actions actually performed; the Project Owner's acceptance of project-level responsibility does not erase the technical origin, action history, or error attribution of an individual contributor.
+
+For this charter, an AI system is treated as a technical contributor, not as an independent human decision-maker. This is a project-governance rule and is not a legal opinion on AI legal status in any jurisdiction.
+
+## 15. Exception Register and Controlled Deviations
+
+An exception to this charter is valid only when explicitly approved in writing by the Project Owner, or by a human delegate whose relevant authority was itself explicitly recorded.
+
+Each approved exception must have a unique identifier and record, at minimum:
+
+- Exception ID and date of approval.
+- The exact rule being varied and the reason.
+- The repository, branch, resource, task, and permitted scope.
+- The approving human and the authorization reference.
+- Start time, expiry/review date, and revocation conditions.
+- Compensating safeguards and evidence required.
+- Actual actions taken under the exception and closure status.
+
+Exceptions must be narrow, time-bounded, and no broader than necessary. An exception for one operation does not create a standing permission. Silence, ambiguity, historical access, technical capability, or an unreviewed request is not approval. Retroactive recording must be identified as such and must not be presented as prior authorization.
+
+**Register state for this revision:** No exception entry is created by Amendment 1.1. This statement describes this charter's register at issue time; it is not a claim that no separate exception record exists elsewhere.
+
+## 16. Test Evidence Lifecycle, Stable Test Identity, and Archiving
+
+Test definitions, test cases, execution attempts, and execution evidence are different record types and must not be conflated.
+
+1. **Stable test identity:** Each distinct test purpose should have one stable test identifier. A test identifier is not incremented merely because the same test is run again.
+2. **Execution identity:** Every execution attempt should have its own run/attempt identifier and retain its date, source commit, environment, command or workflow reference, and actual result.
+3. **Failure preservation:** A failed execution remains recorded as `FAIL` for that attempt. A later successful execution does not rewrite the earlier result or convert it into a pass.
+4. **Superseding evidence:** When a corrected or replacement test passes, record the new result separately and link it to the earlier failed attempt using the test identifier, commit, and supersession reference. The historical failure remains visible and accurately labelled.
+5. **Archive by default:** When an old execution record, log, report, or superseded test artifact no longer belongs in the active working set, archive it in the repository's designated evidence/archive location. Preserve its original identity, result, date, source commit, reason for archiving, and link to the replacement evidence.
+6. **No duplicate test inflation:** Re-running the same test case creates another execution record, not another test case. A new test identifier is justified only by a materially distinct test objective or requirement.
+7. **Active versus historical scope:** Archived historical evidence should be discoverable for audit but should not be mistaken for active acceptance criteria or automatically treated as a new unresolved defect. A historical failure alone does not authorize repeated code changes or endless reruns; a new run or repair requires a current, applicable requirement and the necessary human authorization.
+8. **Preserve test source where still needed:** Archiving a run log or obsolete evidence record must not be confused with deleting or moving a source test definition that remains part of the maintained suite. Any change to test discovery, runner configuration, or active-suite membership requires repository-specific inspection and explicit authorization.
+9. **Deletion is exceptional:** Archiving is the default preservation method. Deletion may be considered only where a documented legal, security, privacy, or concrete technical requirement makes archival insufficient, and only after separate explicit Project Owner authorization. Preserve a safe, lawful audit record of the deletion decision where possible.
+
+An archive label must never disguise the original outcome. Use an explicit status such as `ARCHIVED` or `SUPERSEDED` as a lifecycle label while retaining the original execution result (for example, `result: FAIL`). A later pass is recorded as a later pass, not as a correction to history.
+
+## 17. Version Review and Historical Preservation
+
+The Project Owner should review this charter at least once every 90 days and after a material change to project ownership, repository scope, access governance, security model, or contributor operating model.
+
+Each approved revision must state its version, issue date, approving authority, and concise change record. Prior versions and their Git history must remain traceable. New revisions must not silently replace, rewrite, or conceal earlier approved versions.
+
+The review interval is a governance target, not evidence that a review has occurred. A review is complete only when its date, reviewer, findings, and resulting decision are recorded.
+
+## 18. Reserved GitHub Actions Operations
+
+Under the Project Owner's explicit direction dated 2026-11-21, administration and operation of GitHub Actions are reserved to the Project Owner. This reservation includes workflow execution, reruns, workflow-file changes, workflow configuration, failure triage through Actions, and related billing or usage decisions.
+
+This charter revision does not authorize any other contributor to initiate, rerun, edit, reconfigure, or administer GitHub Actions. Any future delegation must be separately and explicitly authorized by the Project Owner for a defined task and scope.
+
+## 19. Technical Enforcement and Verification Boundaries
+
+This charter is a governance standard; publishing it does not itself enforce repository permissions or prove that technical safeguards are enabled.
+
+Branch protection, repository rulesets, required reviews, CODEOWNERS, token/app permissions, and other access controls must be described only after the relevant current settings have been successfully inspected. An inaccessible endpoint, permission error, missing readback, or incomplete inspection must be reported as **unverified**, not as proof that a control is absent or present.
+
+No repository setting, permission, token, branch rule, or access control is changed by this charter alone. Such changes require an explicit, repository-specific authorization and a verified readback of the resulting configuration.
 
 ---
 
