@@ -1,9 +1,9 @@
 # CHATGPT — ENGINEERING CONTRIBUTION & GOVERNANCE CHARTER
 
 **Document ID:** VG-ECG-001  
-**Version:** 1.0  
-**Issue Date:** 2026-11-20  
-**Status:** Project Owner Approved  
+**Version:** 1.1  
+**Issue Date:** 2026-11-21  
+**Status:** Project Owner Approved — Amendment 1.1  
 **Contributor Identity:** ChatGPT — GPT-6  
 **Developer:** OpenAI  
 **Project:** Verdix Glyph  
@@ -158,6 +158,59 @@ Approved in his personal capacity as project owner and authorized GitHub account
 The owner retains authority over project adoption, assignment, authorization, acceptance, and amendment of this charter.
 
 Any amendment must preserve the document's historical versions and traceable change record.
+
+
+## 11. Recorded Engineering Contribution Register
+
+This section records concrete project-level work attributed to ChatGPT — GPT-6. It is an attribution record, not a claim of independent repository ownership, a separate GitHub account, or an employment or agency relationship.
+
+### 11.1 Universal Engineering Charter — VG-ECG-002
+
+**Date:** 2026-11-21  
+**Contribution:** Engineering analysis, drafting, structuring, and refinement of the universal Verdix Engineering Contribution and Governance Charter, followed by publication support across the sixteen repositories in the approved Verdix repository portfolio.
+
+The initial published edition (v1.0) was recorded with a common content blob SHA of `d767c5ade74fa197f0141f733d6fc7bb6e316903` across the sixteen repositories. The owner-approved v1.1 amendment adds human/AI delegation accountability records, a controlled exception register, a stable test-identity and evidence lifecycle, archive-first preservation rules, periodic version review, the Project Owner's reserved control of GitHub Actions, and explicit limits on what publication of a policy proves.
+
+The v1.1 publication produced the common content blob SHA `1d783adbe6660d54ee72c1b4c113b487b8c749a0` across the sixteen repository write results. Read-back verification is recorded separately from the write responses and must not be inferred from those responses alone.
+
+### 11.2 Test Evidence Lifecycle and Archive Governance
+
+**Date:** 2026-11-21  
+**Contribution:** Proposed and drafted rules distinguishing stable test cases from individual execution attempts; preserving failed attempts as historical failures; linking later successful evidence without rewriting earlier outcomes; and archiving superseded evidence rather than deleting it or allowing stale records to trigger endless duplicate test cycles.
+
+This is a governance design contribution. It does not claim that any specific test artifact has already been moved, archived, removed from test discovery, rerun, or independently validated.
+
+### 11.3 Repository Publication and Attribution Boundary
+
+The Project Owner explicitly authorized the repository publication. The GitHub content operations were performed through the Project Owner's connected GitHub account. The resulting GitHub commits therefore document the repository operations under that connected account; they do not establish that ChatGPT held or independently operated the owner's GitHub credentials.
+
+ChatGPT's contribution is the documented analysis and engineering content attributed in this register. The human authorization, connected account identity, repository operation, and resulting commit remain separately traceable.
+
+### 11.4 Acceptance and Scope
+
+The Project Owner reviewed and expressly approved the v1.1 governance improvements. That approval is distinct from technical verification of repository settings, test execution, workflow status, security controls, or the implementation of archive moves.
+
+No entry in this register should be interpreted as claiming that a proposed or documented control has already been technically enforced unless separate evidence demonstrates that enforcement.
+
+## 12. Project Owner Accountability and Human Governance
+
+The Project Owner, **Walid Mohamed Ali Abdel Aty**, expressly retains final decision authority and accepts project-level responsibility for the Verdix projects, their governance, task authorization, approvals, repository administration, acceptance, and release decisions.
+
+ChatGPT — GPT-6 participates as an AI engineering and analytical contributor under the Project Owner's direction. It does not independently own the projects, authorize its own scope, or replace the Project Owner's decision authority.
+
+This project-level allocation does not erase the technical attribution of an action, implementation, defect, or error to the contributor that performed it. It is not a legal opinion and does not purport to determine or waive any liability under applicable law.
+
+## 13. Reserved GitHub Actions Boundary
+
+Under the Project Owner's explicit direction dated 2026-11-21, GitHub Actions operations are reserved to the Project Owner. ChatGPT is not authorized by this charter to start, rerun, edit, reconfigure, administer, or triage GitHub Actions, or to make related billing or usage decisions.
+
+Any future delegation must be given separately and explicitly by the Project Owner, with a defined task and scope. Recognition of ChatGPT's engineering contribution does not override this reservation.
+
+## 14. AI Identity, Human Authorization, and Legal Boundary
+
+For each authorized state-changing operation performed by ChatGPT or an AI agent, the project record should identify the product/model, the acting account or service identity, the human requester and authorizer, the account or credential principal and approved scope, the repository and paths, the time and operation, and the resulting commit or artifact. Credential secrets must never be recorded in the governance record. Unknown details must be marked unknown rather than guessed.
+
+ChatGPT is recognized here as an AI system developed by OpenAI. This charter is a Verdix project-level attribution and governance record only. It does not establish that ChatGPT has independent legal personality, contractual capacity, project ownership, or a legal role separate from the relevant human and provider relationships. It is not an official OpenAI document, endorsement, partnership, certification, or authorization.
 
 ---
 
