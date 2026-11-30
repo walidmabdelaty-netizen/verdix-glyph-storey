@@ -1,0 +1,79 @@
+{{ 'next-dragon.css' | asset_url | stylesheet_tag }}
+{{ 'next-dragon-hero-poster.css' | asset_url | stylesheet_tag }}
+{% assign hero_image = section.settings.image %}
+{% if hero_image == blank %}
+  {% assign dive_collection = collections['diving-water-sports'] %}
+  {% assign hero_image = dive_collection.image %}
+{% endif %}
+{% assign hero_alt = hero_image.alt | default: 'NEXT DRAGON sports, diving and outdoor campaign' %}
+
+{% if section.settings.poster_mode and hero_image != blank %}
+  <section class="nd-hero nd-hero--poster" aria-labelledby="NDHeroTitle-{{ section.id }}">
+    <div class="nd-hero__poster-media">
+      {{ hero_image | image_url: width: 2400 | image_tag: widths: '390, 600, 900, 1200, 1536, 1920, 2400', sizes: '100vw', loading: 'eager', alt: hero_alt, class: 'nd-hero__poster-image' }}
+    </div>
+    <div class="nd-hero__poster-content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="nd-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h1 class="nd-hero__title" id="NDHeroTitle-{{ section.id }}">
+        {{ section.settings.heading | escape }}
+        {% if section.settings.highlight != blank %}<span> {{ section.settings.highlight | escape }}</span>{% endif %}
+      </h1>
+      {% if section.settings.body != blank %}
+        <div class="nd-hero__body">{{ section.settings.body }}</div>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <div class="nd-hero__actions">
+          <a class="nd-btn" href="{{ section.settings.button_link | default: '#nd-categories' }}">
+            {{ section.settings.button_label | escape }} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% else %}
+  <section class="nd-hero" aria-labelledby="NDHeroTitle-{{ section.id }}">
+    <div class="nd-hero__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="nd-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h1 class="nd-hero__title" id="NDHeroTitle-{{ section.id }}">
+        {{ section.settings.heading | escape }}
+        {% if section.settings.highlight != blank %}<span> {{ section.settings.highlight | escape }}</span>{% endif %}
+      </h1>
+      {% if section.settings.body != blank %}
+        <div class="nd-hero__body">{{ section.settings.body }}</div>
+      {% endif %}
+      {% if section.settings.button_label != blank %}
+        <div class="nd-hero__actions">
+          <a class="nd-btn" href="{{ section.settings.button_link | default: '#nd-categories' }}">
+            {{ section.settings.button_label | escape }} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+    {% if hero_image != blank %}
+      <div class="nd-hero__media">
+        {{ hero_image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1600, 1800', sizes: '(min-width: 990px) 58vw, 100vw', loading: 'eager', class: 'nd-hero__image', alt: hero_alt }}
+      </div>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "NEXT DRAGON hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "checkbox", "id": "poster_mode", "label": "Display image as a full-width campaign banner", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "DIVE • TRAIN • EXPLORE" },
+    { "type": "text", "id": "heading", "label": "Main heading", "default": "Stronger." },
+    { "type": "text", "id": "highlight", "label": "Highlighted heading", "default": "Faster. Further." },
+    { "type": "richtext", "id": "body", "label": "Description", "default": "<p>Gear for athletes, divers and outdoor explorers. One brand built to move with you.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore the collections" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "NEXT DRAGON hero" }]
+}
+{% endschema %}

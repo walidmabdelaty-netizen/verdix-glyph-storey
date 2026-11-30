@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "next-dragon-search-showcase",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}

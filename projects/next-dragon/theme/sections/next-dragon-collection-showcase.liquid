@@ -1,0 +1,99 @@
+{{ 'next-dragon.css' | asset_url | stylesheet_tag }}
+{% assign contact_url = section.settings.contact_url | default: '/pages/contact' %}
+<section class="nd-showcase-collection" aria-labelledby="NDCollectionTitle-{{ section.id }}">
+  <div class="nd-container">
+    <header class="nd-showcase-collection__header">
+      <p class="nd-showcase-kicker">DIVE • TRAIN • EXPLORE / PRODUCT COLLECTION</p>
+      <h1 id="NDCollectionTitle-{{ section.id }}">{{ collection.title | escape }}</h1>
+      {% if collection.description != blank %}
+        <div class="nd-showcase-collection__description rte">{{ collection.description }}</div>
+      {% else %}
+        <p class="nd-showcase-collection__description">Explore this department in the NEXT DRAGON development store.</p>
+      {% endif %}
+      {% if section.settings.portfolio_notice != blank %}
+        <div class="nd-portfolio-notice">{{ section.settings.portfolio_notice }}</div>
+      {% endif %}
+      {% if collection.image %}
+        <div class="nd-showcase-collection__image">
+          {{ collection.image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1600, 1800', sizes: '100vw', loading: 'eager', alt: collection.image.alt }}
+        </div>
+      {% endif %}
+    </header>
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      {% if collection.products_count > 0 %}
+        <div class="nd-showcase-grid">
+          {% for item in collection.products %}
+            <article class="nd-showcase-card">
+              <a class="nd-showcase-card__link" href="{{ item.url }}">
+                <div class="nd-showcase-card__media">
+                  {% if item.featured_image %}
+                    {{ item.featured_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 1200px) 22vw, (min-width: 750px) 30vw, 50vw', loading: 'lazy', alt: item.featured_image.alt }}
+                  {% else %}
+                    <div class="nd-showcase-card__placeholder" aria-hidden="true">
+                      <span>{{ item.vendor | escape }}</span>
+                      <small>Product image pending</small>
+                    </div>
+                  {% endif %}
+                </div>
+                <div class="nd-showcase-card__content">
+                  <p class="nd-showcase-card__vendor">{{ item.vendor | escape }}</p>
+                  <h2>{{ item.title | escape }}</h2>
+                  {% if item.tags contains 'brand-reference' %}
+                    <span class="nd-showcase-card__price">Manufacturer model reference · Not for sale</span>
+                  {% elsif item.tags contains 'diving' %}
+                    <span class="nd-showcase-card__price">Display reference only · Not for sale</span>
+                  {% elsif item.tags contains 'demo-only' %}
+                    <span class="nd-showcase-card__price">{{ item.price | money }}</span>
+                    <span class="nd-showcase-card__demo-label">Illustrative test price · Not for sale</span>
+                  {% else %}
+                    <span class="nd-showcase-card__demo-label">Portfolio showcase only · Not for sale</span>
+                  {% endif %}
+                  <span class="nd-showcase-card__link-label">View product <span aria-hidden="true">→</span></span>
+                </div>
+              </a>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="nd-showcase-empty">This collection is being prepared.</p>
+      {% endif %}
+
+      {% if paginate.pages > 1 %}
+        <nav class="nd-showcase-pagination" aria-label="Collection pages">
+          {% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}
+          <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+
+    <div class="nd-showcase-collection__cta">
+      <p>Want a similar collection structure for your own brand?</p>
+      <a class="nd-btn" href="{{ contact_url }}">Request a custom store <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "ND product collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 6,
+      "max": 36,
+      "step": 6,
+      "default": 18
+    },
+    {
+      "type": "richtext",
+      "id": "portfolio_notice",
+      "label": "Portfolio collection notice",
+      "default": "<p>Portfolio demonstration only. Product concepts and displayed test prices are illustrative, not commercial offers or items for sale.</p>"
+    },
+    { "type": "url", "id": "contact_url", "label": "Contact page link" }
+  ]
+}
+{% endschema %}

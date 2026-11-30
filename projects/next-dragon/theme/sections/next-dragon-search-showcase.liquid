@@ -1,0 +1,62 @@
+{{ 'next-dragon.css' | asset_url | stylesheet_tag }}
+<section class="nd-showcase-collection" aria-labelledby="NDSearchTitle-{{ section.id }}">
+  <div class="nd-container">
+    <header class="nd-showcase-collection__header">
+      <p class="nd-showcase-kicker">NEXT DRAGON / PORTFOLIO SEARCH</p>
+      <h1 id="NDSearchTitle-{{ section.id }}">Showcase results</h1>
+      {% if search.performed %}
+        <p class="nd-showcase-collection__description">Results for “{{ search.terms | escape }}”. Only NEXT DRAGON portfolio references are displayed.</p>
+      {% else %}
+        <p class="nd-showcase-collection__description">Search across the portfolio product references.</p>
+      {% endif %}
+    </header>
+    {% paginate search.results by 24 %}
+      {% assign has_showcase_results = false %}
+      <div class="nd-showcase-grid">
+        {% for result in search.results %}
+          {% if result.object_type == 'product' %}
+            {% if result.tags contains 'next-dragon' or result.tags contains 'portfolio-showcase' %}
+              {% assign has_showcase_results = true %}
+              <article class="nd-showcase-card">
+                <a class="nd-showcase-card__link" href="{{ result.url }}">
+                  <div class="nd-showcase-card__media">
+                    {% if result.featured_image %}
+                      {{ result.featured_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 1200px) 22vw, (min-width: 750px) 30vw, 50vw', loading: 'lazy', alt: result.featured_image.alt }}
+                    {% else %}
+                      <div class="nd-showcase-card__placeholder" aria-hidden="true">
+                        <span>{{ result.vendor | escape }}</span>
+                        <small>Portfolio model reference</small>
+                      </div>
+                    {% endif %}
+                  </div>
+                  <div class="nd-showcase-card__content">
+                    <p class="nd-showcase-card__vendor">{{ result.vendor | escape }}</p>
+                    <h2>{{ result.title | escape }}</h2>
+                    <span class="nd-showcase-card__demo-label">Portfolio reference only · Not for sale</span>
+                    <span class="nd-showcase-card__link-label">Explore reference <span aria-hidden="true">→</span></span>
+                  </div>
+                </a>
+              </article>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% unless has_showcase_results %}
+        <p class="nd-showcase-empty">No NEXT DRAGON portfolio references matched this search.</p>
+      {% endunless %}
+      {% if paginate.pages > 1 %}
+        <nav class="nd-showcase-pagination" aria-label="Search pages">
+          {% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}
+          <span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "ND showcase search",
+  "settings": []
+}
+{% endschema %}

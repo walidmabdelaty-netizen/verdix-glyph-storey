@@ -1,0 +1,63 @@
+<section class="nd-categories" id="nd-categories" aria-labelledby="NDCategoriesTitle-{{ section.id }}">
+  <div class="nd-container">
+    <div class="nd-section-heading">
+      <div>
+        {% if section.settings.heading != blank %}
+          <h2 id="NDCategoriesTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        {% endif %}
+      </div>
+      {% if section.settings.subheading != blank %}
+        <p>{{ section.settings.subheading | escape }}</p>
+      {% endif %}
+    </div>
+    <div class="nd-category-grid nd-category-grid--three">
+      {% for block in section.blocks %}
+        {% assign category = block.settings.collection %}
+        {% if category != blank %}
+          {% assign category_image = category.image %}
+          {% if category_image == blank and category.products.first.featured_image != blank %}
+            {% assign category_image = category.products.first.featured_image %}
+          {% endif %}
+          <a class="nd-category-card" href="{{ category.url }}" {{ block.shopify_attributes }}>
+            <div class="nd-category-card__media">
+              {% if category_image != blank %}
+                {{ category_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: category_image.alt }}
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {% endif %}
+            </div>
+            <div class="nd-category-card__content">
+              <h3 class="nd-category-card__title">{{ category.title | escape }}</h3>
+              {% if block.settings.caption != blank %}
+                <p class="nd-category-card__caption">{{ block.settings.caption | escape }}</p>
+              {% endif %}
+              <span class="nd-category-card__link">{{ block.settings.link_label | default: 'Explore' | escape }} <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NEXT DRAGON categories",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Choose your next adventure" },
+    { "type": "text", "id": "subheading", "label": "Supporting text", "default": "Four focused collections. One brand built for movement." }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category card",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "caption", "label": "Card description", "default": "Explore the collection" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [{ "name": "NEXT DRAGON categories" }]
+}
+{% endschema %}

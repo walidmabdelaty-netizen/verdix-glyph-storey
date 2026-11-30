@@ -1,0 +1,129 @@
+{{ 'next-dragon.css' | asset_url | stylesheet_tag }}
+
+<section class="nd-featured-products" aria-labelledby="NDFeaturedTitle-{{ section.id }}">
+  <div class="nd-container">
+    <header class="nd-featured-products__intro">
+      <p class="nd-showcase-kicker">NEXT DRAGON / DEVELOPMENT CATALOG</p>
+      <h2 id="NDFeaturedTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.subheading != blank %}
+        <p>{{ section.settings.subheading | escape }}</p>
+      {% endif %}
+    </header>
+
+    {% for block in section.blocks %}
+      {% assign primary_collection = block.settings.primary_collection %}
+      {% assign secondary_collection = block.settings.secondary_collection %}
+      {% if primary_collection != blank %}
+        <section class="nd-featured-group" aria-labelledby="NDFeaturedGroup-{{ section.id }}-{{ block.id }}" {{ block.shopify_attributes }}>
+          <header class="nd-featured-group__header">
+            <div>
+              <h3 id="NDFeaturedGroup-{{ section.id }}-{{ block.id }}">{{ block.settings.heading | default: primary_collection.title | escape }}</h3>
+              {% if block.settings.description != blank %}
+                <p>{{ block.settings.description | escape }}</p>
+              {% endif %}
+            </div>
+            <nav class="nd-featured-group__links" aria-label="{{ block.settings.heading | default: primary_collection.title | escape }} collections">
+              <a href="{{ primary_collection.url }}">{{ primary_collection.title | escape }} <span aria-hidden="true">→</span></a>
+              {% if secondary_collection != blank %}
+                <a href="{{ secondary_collection.url }}">{{ secondary_collection.title | escape }} <span aria-hidden="true">→</span></a>
+              {% endif %}
+            </nav>
+          </header>
+
+          <div class="nd-showcase-grid">
+            {% for item in primary_collection.products limit: section.settings.products_per_collection %}
+              {% unless item.tags contains 'brand-reference' %}
+                <article class="nd-showcase-card">
+                  <a class="nd-showcase-card__link" href="{{ item.url }}">
+                    <div class="nd-showcase-card__media">
+                      {% if item.featured_image %}
+                        {{ item.featured_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 1200px) 22vw, (min-width: 750px) 30vw, 50vw', loading: 'lazy', alt: item.featured_image.alt }}
+                      {% else %}
+                        <div class="nd-showcase-card__placeholder" role="img" aria-label="Concept image pending">
+                          <span>{{ item.vendor | escape }}</span>
+                          <small>Product image pending</small>
+                        </div>
+                      {% endif %}
+                    </div>
+                    <div class="nd-showcase-card__content">
+                      <p class="nd-showcase-card__vendor">{{ item.vendor | escape }}</p>
+                      <h4>{{ item.title | escape }}</h4>
+                      {% if item.tags contains 'diving' %}
+                        <span class="nd-showcase-card__demo-label">Display reference only · Not for sale</span>
+                      {% elsif item.tags contains 'demo-only' %}
+                        <span class="nd-showcase-card__price">{{ item.price_min | money }}{% if item.price_varies %} – {{ item.price_max | money }}{% endif %}</span>
+                        <span class="nd-showcase-card__demo-label">Illustrative test price · Not for sale</span>
+                      {% else %}
+                        <span class="nd-showcase-card__demo-label">Portfolio showcase only · Not for sale</span>
+                      {% endif %}
+                      <span class="nd-showcase-card__link-label">View product <span aria-hidden="true">→</span></span>
+                    </div>
+                  </a>
+                </article>
+              {% endunless %}
+            {% endfor %}
+
+            {% if secondary_collection != blank %}
+              {% for item in secondary_collection.products limit: section.settings.products_per_collection %}
+                {% unless item.tags contains 'brand-reference' %}
+                  <article class="nd-showcase-card">
+                    <a class="nd-showcase-card__link" href="{{ item.url }}">
+                      <div class="nd-showcase-card__media">
+                        {% if item.featured_image %}
+                          {{ item.featured_image | image_url: width: 900 | image_tag: widths: '360, 540, 720, 900', sizes: '(min-width: 1200px) 22vw, (min-width: 750px) 30vw, 50vw', loading: 'lazy', alt: item.featured_image.alt }}
+                        {% else %}
+                          <div class="nd-showcase-card__placeholder" role="img" aria-label="Concept image pending">
+                            <span>{{ item.vendor | escape }}</span>
+                            <small>Product image pending</small>
+                          </div>
+                        {% endif %}
+                      </div>
+                      <div class="nd-showcase-card__content">
+                        <p class="nd-showcase-card__vendor">{{ item.vendor | escape }}</p>
+                        <h4>{{ item.title | escape }}</h4>
+                        {% if item.tags contains 'diving' %}
+                          <span class="nd-showcase-card__demo-label">Display reference only · Not for sale</span>
+                        {% elsif item.tags contains 'demo-only' %}
+                          <span class="nd-showcase-card__price">{{ item.price_min | money }}{% if item.price_varies %} – {{ item.price_max | money }}{% endif %}</span>
+                          <span class="nd-showcase-card__demo-label">Illustrative test price · Not for sale</span>
+                        {% else %}
+                          <span class="nd-showcase-card__demo-label">Portfolio showcase only · Not for sale</span>
+                        {% endif %}
+                        <span class="nd-showcase-card__link-label">View product <span aria-hidden="true">→</span></span>
+                      </div>
+                    </a>
+                  </article>
+                {% endunless %}
+              {% endfor %}
+            {% endif %}
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ND featured products",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore the product collections" },
+    { "type": "text", "id": "subheading", "label": "Supporting text", "default": "A development catalog with illustrative concept imagery and test prices." },
+    { "type": "range", "id": "products_per_collection", "label": "Products per selected collection", "min": 2, "max": 6, "step": 1, "default": 3 }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature group",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Group heading", "default": "Diving, water and marine" },
+        { "type": "text", "id": "description", "label": "Group description", "default": "Diving and marine product concepts." },
+        { "type": "collection", "id": "primary_collection", "label": "Primary collection" },
+        { "type": "collection", "id": "secondary_collection", "label": "Optional additional collection" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "ND featured products" }]
+}
+{% endschema %}

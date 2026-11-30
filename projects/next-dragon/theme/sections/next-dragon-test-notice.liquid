@@ -1,0 +1,13 @@
+{{ 'next-dragon.css' | asset_url | stylesheet_tag }}
+<section class="nd-test-notice" aria-label="Development checkout notice">
+  <div class="nd-container">
+    <strong>DEVELOPMENT CHECKOUT — TEST MODE ONLY</strong>
+    <p>Use Shopify's test payment gateway or an eligible provider's test mode. No real payment details or real charges are intended in this development store.</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NEXT DRAGON test notice",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,32 @@
+<section class="nd-values" aria-label="{{ section.settings.accessibility_label | escape }}">
+  <div class="nd-container">
+    <div class="nd-values__grid">
+      {% for block in section.blocks %}
+        <div class="nd-value" {{ block.shopify_attributes }}>
+          <p class="nd-value__title">{{ block.settings.title | escape }}</p>
+          <p class="nd-value__text">{{ block.settings.description | escape }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "NEXT DRAGON brand values",
+  "settings": [
+    { "type": "text", "id": "accessibility_label", "label": "Accessible section label", "default": "NEXT DRAGON brand values" }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Built for movement" },
+        { "type": "text", "id": "description", "label": "Description", "default": "Performance-minded gear for active days." }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [{ "name": "NEXT DRAGON brand values" }]
+}
+{% endschema %}

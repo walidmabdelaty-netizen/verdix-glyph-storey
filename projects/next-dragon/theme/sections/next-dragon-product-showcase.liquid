@@ -1,0 +1,94 @@
+{{ 'next-dragon.css' | asset_url | stylesheet_tag }}
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign is_display_reference = false %}
+{% if product.tags contains 'diving' or product.tags contains 'brand-reference' %}
+  {% assign is_display_reference = true %}
+{% endif %}
+{% assign is_demo_product = false %}
+{% if product.tags contains 'demo-only' %}
+  {% assign is_demo_product = true %}
+{% endif %}
+
+<section class="nd-showcase-product" aria-labelledby="NDProductTitle-{{ section.id }}">
+  <div class="nd-container">
+    <p class="nd-showcase-kicker">DIVE • TRAIN • EXPLORE / PRODUCT EXPERIENCE</p>
+    <div class="nd-showcase-product__layout">
+      <div class="nd-showcase-product__media">
+        {% if product.featured_image %}
+          {{ product.featured_image | image_url: width: 1500 | image_tag: widths: '600, 900, 1200, 1500', sizes: '(min-width: 990px) 52vw, 100vw', loading: 'eager', alt: product.featured_image.alt }}
+        {% else %}
+          <div class="nd-showcase-placeholder" role="img" aria-label="No product image has been added yet">
+            <span>{{ product.vendor | default: 'NEXT DRAGON' | escape }}</span>
+            <strong>{{ product.title | escape }}</strong>
+            <small>Product image pending</small>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="nd-showcase-product__details">
+        <p class="nd-showcase-product__vendor">
+          {{ product.vendor | default: 'NEXT DRAGON' | escape }}
+          <span>· Development catalog</span>
+        </p>
+        <h1 id="NDProductTitle-{{ section.id }}">{{ product.title | escape }}</h1>
+
+        {% if product.description != blank %}
+          <div class="nd-showcase-product__description rte">{{ product.description }}</div>
+        {% endif %}
+
+        {% if is_display_reference %}
+          <div class="nd-portfolio-notice">
+            {% if product.tags contains 'brand-reference' %}
+              {{ section.settings.brand_reference_notice }}
+            {% else %}
+              {{ section.settings.diving_reference_notice }}
+            {% endif %}
+          </div>
+        {% elsif is_demo_product %}
+          <div class="nd-product-price">
+            <span class="nd-product-price__label">Illustrative test price · Not for sale</span>
+            <strong>{{ current_variant.price | money }}</strong>
+          </div>
+          <div class="nd-portfolio-notice">{{ section.settings.demo_notice }}</div>
+        {% else %}
+          <div class="nd-portfolio-notice">{{ section.settings.unmarked_product_notice }}</div>
+        {% endif %}
+
+        <a class="nd-showcase-back" href="{{ routes.collections_url }}">Back to collections</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "ND product experience",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "demo_notice",
+      "label": "Portfolio product notice",
+      "default": "<p>Portfolio demonstration only. This product concept and its displayed test price are illustrative and are not available for purchase or checkout.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "diving_reference_notice",
+      "label": "Diving reference notice",
+      "default": "<p>Display reference only. This diving equipment listing is included for portfolio demonstration and is not available for purchase or checkout.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "brand_reference_notice",
+      "label": "Manufacturer reference notice",
+      "default": "<p>Manufacturer model reference only. This listing is not an offer for sale by NEXT DRAGON and does not imply a partnership or endorsement.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "unmarked_product_notice",
+      "label": "Unmarked product portfolio notice",
+      "default": "<p>This page is part of the NEXT DRAGON portfolio showcase. Product details are illustrative only; this item is not available for purchase.</p>"
+    }
+  ]
+}
+{% endschema %}

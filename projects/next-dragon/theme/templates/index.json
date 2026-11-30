@@ -1,0 +1,129 @@
+{
+  "sections": {
+    "nd_hero": {
+      "type": "next-dragon-hero",
+      "settings": {
+        "image": "shopify://shop_images/next-dragon-home-hero-banner.webp",
+        "eyebrow": "DIVE • TRAIN • EXPLORE",
+        "heading": "Dive deeper.",
+        "highlight": "Train stronger. Explore further.",
+        "body": "<p>Diving leads the NEXT DRAGON experience, alongside water sports, marine fishing, team training and outdoor exploration. Product and brand references are portfolio demonstrations only.</p>",
+        "button_label": "Explore the showcase",
+        "button_link": "#nd-categories",
+        "poster_mode": true
+      }
+    },
+    "nd_categories": {
+      "type": "next-dragon-categories",
+      "blocks": {
+        "diving": {
+          "type": "category",
+          "settings": {
+            "collection": "diving-water-sports",
+            "caption": "Diving equipment, water sports and marine fishing",
+            "link_label": "Explore the water"
+          }
+        },
+        "sports": {
+          "type": "category",
+          "settings": {
+            "collection": "player-jerseys-sportswear",
+            "caption": "Player jerseys, club kits, training tops and team performance wear",
+            "link_label": "Explore sportswear"
+          }
+        },
+        "outdoor": {
+          "type": "category",
+          "settings": {
+            "collection": "field-hunting-gear",
+            "caption": "Wilderness equipment, field gear and camping essentials",
+            "link_label": "Explore outdoors"
+          }
+        }
+      },
+      "block_order": ["diving", "sports", "outdoor"],
+      "settings": {
+        "heading": "Choose your next world.",
+        "subheading": "Three connected worlds: diving and marine exploration, sports and teamwear, wilderness and camping."
+      }
+    },
+    "nd_featured_products": {
+      "type": "next-dragon-featured-products",
+      "blocks": {
+        "diving": {
+          "type": "feature",
+          "settings": {
+            "heading": "Diving, Water & Marine",
+            "description": "Diving equipment and marine fishing concepts lead the NEXT DRAGON showcase.",
+            "primary_collection": "diving-water-sports",
+            "secondary_collection": "marine-fishing-gear"
+          }
+        },
+        "sports": {
+          "type": "feature",
+          "settings": {
+            "heading": "Sports & Teamwear",
+            "description": "Football jerseys, club training apparel and athlete performance concepts.",
+            "primary_collection": "player-jerseys-sportswear",
+            "secondary_collection": "athletes-clubs"
+          }
+        },
+        "outdoor": {
+          "type": "feature",
+          "settings": {
+            "heading": "Wilderness & Camping",
+            "description": "Expedition packs, field apparel and camping equipment concepts.",
+            "primary_collection": "field-hunting-gear",
+            "secondary_collection": ""
+          }
+        }
+      },
+      "block_order": ["diving", "sports", "outdoor"],
+      "settings": {
+        "heading": "Explore the product collections",
+        "subheading": "A portfolio development catalog with illustrative product concepts and test prices. These demonstrations are not offers for sale.",
+        "products_per_collection": 3
+      }
+    },
+    "nd_values": {
+      "type": "next-dragon-values",
+      "blocks": {
+        "performance": {
+          "type": "value",
+          "settings": {
+            "title": "Designed for discovery",
+            "description": "A clear, structured product showcase across water, sport and outdoor categories."
+          }
+        },
+        "exploration": {
+          "type": "value",
+          "settings": {
+            "title": "Three focused worlds",
+            "description": "Diving & Water Sports, Sports & Teamwear, Wilderness & Camping."
+          }
+        },
+        "identity": {
+          "type": "value",
+          "settings": {
+            "title": "Portfolio demonstration",
+            "description": "This original concept remains in the developer portfolio; client stores are built independently."
+          }
+        }
+      },
+      "block_order": ["performance", "exploration", "identity"],
+      "settings": {
+        "accessibility_label": "NEXT DRAGON brand values"
+      }
+    },
+    "nd_project_cta": {
+      "type": "next-dragon-project-cta",
+      "settings": {
+        "heading": "Build a store around your own brand",
+        "body": "<p>Like this structure? Request an independent Shopify store inspired by this showcase, or tailored with additional features for your business.</p>",
+        "button_label": "Request a custom Shopify build",
+        "button_link": "/pages/contact"
+      }
+    }
+  },
+  "order": ["nd_hero", "nd_categories", "nd_featured_products", "nd_values", "nd_project_cta"]
+}
