@@ -107,7 +107,7 @@ jobs:
           for path in sections:
               source = path.read_text(encoding="utf-8")
               matches = re.findall(
-                  r"{%\\s*schema\\s*%}(.*?){%\\s*endschema\\s*%}",
+                  r"{%\s*schema\s*%}(.*?){%\s*endschema\s*%}",
                   source,
                   flags=re.DOTALL,
               )
