@@ -74,6 +74,14 @@ The formal scope, evidence, access boundary, and remaining unverified checks are
 
 Gate 01 is closed for the model's public identity, non-transfer boundary, repository/source linkage, independent model branch, and publication of preview access details. This does not certify production readiness, a complete Horizon theme export, full visual acceptance, or successful browser and Contact end-to-end tests.
 
+## Final source synchronization — 2026-12-07
+
+The 20-file NEXT DRAGON custom source layer has been compared directly with the active Shopify Horizon theme and is recorded as synchronized on this branch: 13 CSS/Liquid source files passed normalized content comparison, and all 7 JSON templates were structurally equivalent after Shopify-generated header normalization. The 7 templates parsed, and all 10 Liquid section schema blocks parsed.
+
+The active Horizon theme contains 495 files. This public repository contains only the 20-file NEXT DRAGON-specific overlay; it does not publish the other 475 Horizon/base-theme and store-specific files and is not a standalone Horizon export. Shopify Theme Check and full browser/contact end-to-end verification remain open.
+
+See [NEXT DRAGON — Final Integration Closure & Shopify Source Synchronization](FINAL-INTEGRATION-CLOSURE-2026-12-07.md) for the per-file checksum manifest and closure boundaries.
+
 ## Synchronization note
 
 This public evidence record is not a substitute for a complete customer-specific source package. The Shopify theme version and GitHub commit are separate artifacts. Repository synchronization does not publish a Shopify theme or transfer the demo store.

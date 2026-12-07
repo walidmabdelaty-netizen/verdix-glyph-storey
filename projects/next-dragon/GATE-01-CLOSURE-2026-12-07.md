@@ -38,7 +38,7 @@ Because this repository is public, anyone who finds this record can use the prev
 
 ## 4. Shopify and repository source boundary
 
-The connected Shopify development storefront's active theme was identified as **Horizon**. A read-only inspection on 2026-12-07 found 341 files in that active theme and confirmed the presence of all ten NEXT DRAGON custom Liquid sections and both NEXT DRAGON CSS assets.
+The connected Shopify development storefront's active theme was identified as **Horizon**. The initial inventory in the first draft of this record reported 341 files; the final reconciliation on 2026-12-07 used Shopify Admin GraphQL pagination and a read-only theme file listing and confirmed **495 files** (5,013,484 bytes) across five GraphQL pages. The 495-file result supersedes the earlier 341 count. The same final inspection confirmed the presence of all ten NEXT DRAGON custom Liquid sections and both NEXT DRAGON CSS assets.
 
 The public repository contains the sanitized NEXT DRAGON-specific source layer: 20 files comprising:
 
@@ -105,4 +105,10 @@ Gate 01 is therefore closed for **reference-model identity, repository separatio
 
 ## 7. Change record
 
+The final source synchronization and corrected 495-file inventory are documented in [NEXT DRAGON — Final Integration Closure & Shopify Source Synchronization](FINAL-INTEGRATION-CLOSURE-2026-12-07.md).
+
 This closure record is a documentation-only change on `model/next-dragon`. It does not modify the Shopify store, publish a Shopify theme, change customer data, or transfer any theme or brand asset.
+
+## 8. Final source-sync addendum — 2026-12-07
+
+The 20 model-specific files under `projects/next-dragon/theme/` were compared against the active Shopify Horizon source. The result was 20/20 normalized source matches, 7/7 JSON template parse passes, and 10/10 Liquid schema JSON parse passes. This closes the GitHub source synchronization for the custom NEXT DRAGON layer only. It does not convert this public repository into a complete Horizon theme export or certify Theme Check/browser/contact end-to-end behavior. See the final integration closure record for the per-file manifest.
