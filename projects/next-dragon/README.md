@@ -1,48 +1,86 @@
-# NEXT DRAGON — Portfolio Evidence Record
+# NEXT DRAGON — Public Reference Model
 
-**Record date:** 2026-11-30  
-**Project type:** Shopify portfolio / illustrative catalog  
-**Source theme:** Horizon, main theme at the time of review
+**Original record date:** 2026-11-30  
+**Gate 01 publication update:** 2026-12-07  
+**Project type:** Shopify reference storefront / illustrative catalog  
+**Base theme:** Horizon
 
 ## Approved scope
 
-NEXT DRAGON is a portfolio demonstration of Shopify storefront design and implementation. It is not a retail store, checkout flow, wholesale/B2B platform, store-transfer marketplace, or client project repository. Product and brand references are display material only. The intended inquiry path is a request for a separate Shopify development engagement.
+NEXT DRAGON is a public reference model demonstrating Shopify storefront design and implementation. It is not a retail offer, checkout flow, wholesale/B2B platform, store-transfer marketplace, or client project repository. Product and brand references are illustrative display material.
+
+**The NEXT DRAGON reference model is not for sale, transfer, or handover.** A customer's selection of this model does not transfer the original demo store, its original theme, or its model-specific repository branch.
+
+The model exists so prospective customers and B2B companies can inspect the work, consider whether its design and capabilities fit their needs, and choose the scope of a separate engagement. The customer may choose:
+
+- A Shopify store implementation only;
+- Brand identity and digital assets only;
+- A combined brand, digital-assets, and Shopify-store package.
+
+The customer is not required to select the full package. Any customer implementation is built separately, with a customer-specific Shopify store and an original theme, under an agreed scope and contract.
+
+The delivery model uses a **90% reference-model gate**: the final **10% remains deliberately deferred** until the prospective customer selects the required scope from the options above. This is a commercial and implementation decision gate, not a claim that code completion, QA, or release readiness has been measured and proven at exactly 90%.
+
+## Customer preview access
+
+**Preview storefront:** https://dev-stores-vsowys0m.myshopify.com/  
+**Storefront preview password:** `777`
+
+The password is intentionally published as a customer-facing demo access code. It is for the storefront password page only; it is not a Shopify Admin, staff, API, or account credential.
+
+Because this repository is public, anyone who finds this record can use the preview password. The preview store must contain only information and assets intended for public demonstration. Do not add real customer information, private orders, private contact details, credentials, confidential commercial data, or internal operational details.
 
 ## Repository boundary
 
-This record belongs in Verdix Glyph Storey as authorized professional-work evidence. The private Shopify engineering workflow repository remains the operational boundary for store identifiers, customer data, credentials, private configurations, and client operations.
+This public project record belongs in Verdix Glyph Storey as authorized professional-work evidence. The private Shopify Engineering Workflow repository remains the operational boundary for store identifiers not intended for publication, customer data, credentials, private configurations, internal workflows, and client operations.
 
-The operational DESIGN.md was excluded because it contains private store/contact details and internal operational context. No Shopify settings export, product/customer/order data, credentials, store-specific identifiers, or private contact details are included in this record.
+The public `theme/` directory contains only the sanitized NEXT DRAGON-specific source layer. It is not a complete Horizon theme export or a standalone copy of the base theme. The base Horizon theme and its core layout/configuration files remain in Shopify and are not redistributed here.
+
+The operational `DESIGN.md` was excluded because it contains private store/contact details and internal operational context. No Shopify settings export, product/customer/order data, credentials, private contact details, or confidential operational files are included in this public record.
 
 ## Verified implementation evidence
 
 - The active Horizon theme uses custom NEXT DRAGON sections for the portfolio experience.
 - Product, collection, search, and cart experiences are portfolio-oriented.
-- Product and collection presentation labels display-only and illustrative content as not for sale.
+- Product and collection presentation labels identify the displayed content as illustrative and not for sale.
 - The cart page is a portfolio CTA rather than an order or checkout interface.
 - Shopify read-back recorded 22 active products and 62 variants; all 62 variants had inventory tracking enabled, DENY inventory policy, zero quantity, and availableForSale=false at the recorded check.
 - A separate portfolio-specific privacy page is published and footer-linked. The Shopify-native privacy policy record remains generic because the connected Admin API lacked the required write scope.
-- Store contact and identity updates remained pending in Shopify Admin. Private values are intentionally not reproduced here.
+- Store contact and identity updates remained pending in Shopify Admin at the original evidence extraction. Private values are intentionally not reproduced here.
 - Contact-form delivery to the final approved recipient has not been independently tested.
 
-## Pre-synchronization checks
+## Pre-synchronization and publication checks
 
 | Check | Result |
 |---|---|
-| Seven selected JSON/JSONC page templates parsed | PASS |
-| Ten custom Liquid section schema blocks parsed as JSON | PASS |
-| Credential-pattern scan over selected project files | PASS — no matches |
-| Private store-domain and personal-contact scan over selected project files | PASS — no matches |
-| Shopify theme pending-edit check | PASS — no pending theme edits at extraction |
+| Published JSON/JSONC templates parsed on 2026-12-07 | PASS — 7/7 |
+| Custom Liquid section schema blocks parsed on 2026-12-07 | PASS — 10/10 |
+| Active Shopify Horizon contains all ten NEXT DRAGON sections and both CSS assets | PASS |
+| Active Horizon theme pending edits at read-only inspection | None reported |
+| Credential-pattern scan over selected published source files | PASS — no matches in the recorded scan |
+| Private contact/detail scan over selected published source files | PASS — no matches in the recorded scan |
 | Rendered desktop/mobile visual inspection | NOT VERIFIED |
-| Theme Check / complete Liquid static analysis | NOT RUN |
-| Browser end-to-end test | NOT RUN |
+| Theme Check against the current active Horizon theme | NOT RUN |
+| Rill browser entry into the storefront homepage | NOT VERIFIED — the password handoff timed out |
 | Real contact-form email delivery | NOT VERIFIED |
 
-## Claims boundary
+The Rill attempt confirmed that the homepage URL redirected to the password page and that the password page returned HTTP 200. It did not enter the homepage. Two 404 errors were recorded on the password page for a ShopifySans regular-font resource and `favicon.ico`; those observations do not establish that the main storefront has the same errors.
 
-This record does not claim a complete theme export, successful public storefront access, completed legal review, verified external email delivery, browser-level acceptance, or a 10/10 release status. Shopify Partner Development password protection is a platform constraint, not a project defect.
+A historical Theme Check record dated 2026-08-16 describes a separate local theme working copy. Its result is not proof that the current active Horizon theme passed Theme Check.
+
+## Gate 01 record
+
+The formal scope, evidence, access boundary, and remaining unverified checks are recorded in [NEXT DRAGON — Gate 01 Closure Record](GATE-01-CLOSURE-2026-12-07.md).
+
+Gate 01 is closed for the model's public identity, non-transfer boundary, repository/source linkage, independent model branch, and publication of preview access details. This does not certify production readiness, a complete Horizon theme export, full visual acceptance, or successful browser and Contact end-to-end tests.
 
 ## Synchronization note
 
-This evidence record is not a substitute for the complete selected source package. The Shopify theme version and GitHub commit are separate artifacts. No Shopify publish action is performed by repository synchronization.
+This public evidence record is not a substitute for a complete customer-specific source package. The Shopify theme version and GitHub commit are separate artifacts. Repository synchronization does not publish a Shopify theme or transfer the demo store.
+
+
+## Final source synchronization — 2026-12-07
+
+The active Shopify Horizon theme inventory was reconciled to **495 files**. The public model folder contains the **20-file NEXT DRAGON custom overlay**, not a full Horizon export. Those 20 paths were compared against Shopify; 7 JSON templates and 10 Liquid section schema blocks passed static parsing. The dedicated GitHub Actions validation workflow checks the same bounded public source layer.
+
+See [FINAL-INTEGRATION-CLOSURE-2026-12-07.md](FINAL-INTEGRATION-CLOSURE-2026-12-07.md) for the final closure record and verification boundaries. Theme Check and full browser/contact end-to-end acceptance remain separate and unverified.

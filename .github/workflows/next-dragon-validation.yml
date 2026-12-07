@@ -1,0 +1,123 @@
+name: NEXT DRAGON source validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "projects/next-dragon/**"
+      - ".github/workflows/next-dragon-validation.yml"
+  push:
+    branches: [main, model/next-dragon]
+    paths:
+      - "projects/next-dragon/**"
+      - ".github/workflows/next-dragon-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-next-dragon-source:
+    name: Validate NEXT DRAGON custom source layer
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate source inventory, JSON templates, and Liquid schemas
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+
+          def strip_shopify_generated_header(source):
+              if not source.startswith("/*"):
+                  return source
+
+              end = source.find("*/")
+              if end == -1:
+                  return source
+
+              header = source[:end + 2]
+              required_markers = (
+                  "IMPORTANT: The contents of this file are auto-generated.",
+                  "This file may be updated by the Shopify admin theme editor",
+              )
+              if all(marker in header for marker in required_markers):
+                  return source[end + 2:]
+
+              return source
+
+          root = Path("projects/next-dragon/theme")
+          expected = {
+              "assets/next-dragon-hero-poster.css",
+              "assets/next-dragon.css",
+              "sections/next-dragon-cart-showcase.liquid",
+              "sections/next-dragon-categories.liquid",
+              "sections/next-dragon-collection-showcase.liquid",
+              "sections/next-dragon-featured-products.liquid",
+              "sections/next-dragon-hero.liquid",
+              "sections/next-dragon-product-showcase.liquid",
+              "sections/next-dragon-project-cta.liquid",
+              "sections/next-dragon-search-showcase.liquid",
+              "sections/next-dragon-test-notice.liquid",
+              "sections/next-dragon-values.liquid",
+              "snippets/header-actions.liquid",
+              "templates/404.json",
+              "templates/cart.json",
+              "templates/collection.json",
+              "templates/index.json",
+              "templates/page.contact.json",
+              "templates/product.json",
+              "templates/search.json",
+          }
+
+          actual = {
+              p.relative_to(root).as_posix()
+              for p in root.rglob("*")
+              if p.is_file()
+          }
+          if actual != expected:
+              missing = sorted(expected - actual)
+              unexpected = sorted(actual - expected)
+              print(f"FAIL inventory: missing={missing}; unexpected={unexpected}")
+              sys.exit(1)
+          print("PASS inventory: exactly 20 expected custom source files")
+
+          templates = sorted((root / "templates").glob("*.json"))
+          if len(templates) != 7:
+              print(f"FAIL templates: expected 7, found {len(templates)}")
+              sys.exit(1)
+          for path in templates:
+              try:
+                  source = path.read_text(encoding="utf-8")
+                  json.loads(strip_shopify_generated_header(source))
+              except Exception as exc:
+                  print(f"FAIL JSON: {path}: {exc}")
+                  sys.exit(1)
+          print("PASS JSON templates: 7/7 parsed")
+
+          sections = sorted((root / "sections").glob("*.liquid"))
+          if len(sections) != 10:
+              print(f"FAIL sections: expected 10, found {len(sections)}")
+              sys.exit(1)
+          for path in sections:
+              source = path.read_text(encoding="utf-8")
+              matches = re.findall(
+                  r"{%\s*schema\s*%}(.*?){%\s*endschema\s*%}",
+                  source,
+                  flags=re.DOTALL,
+              )
+              if len(matches) != 1:
+                  print(f"FAIL schema block count: {path}: {len(matches)}")
+                  sys.exit(1)
+              try:
+                  json.loads(matches[0].strip())
+              except Exception as exc:
+                  print(f"FAIL schema JSON: {path}: {exc}")
+                  sys.exit(1)
+          print("PASS Liquid section schemas: 10/10 parsed")
+          PY
