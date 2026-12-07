@@ -77,3 +77,10 @@ Gate 01 is closed for the model's public identity, non-transfer boundary, reposi
 ## Synchronization note
 
 This public evidence record is not a substitute for a complete customer-specific source package. The Shopify theme version and GitHub commit are separate artifacts. Repository synchronization does not publish a Shopify theme or transfer the demo store.
+
+
+## Final source synchronization — 2026-12-07
+
+The active Shopify Horizon theme inventory was reconciled to **495 files**. The public model folder contains the **20-file NEXT DRAGON custom overlay**, not a full Horizon export. Those 20 paths were compared against Shopify; 7 JSON templates and 10 Liquid section schema blocks passed static parsing. The dedicated GitHub Actions validation workflow checks the same bounded public source layer.
+
+See [FINAL-INTEGRATION-CLOSURE-2026-12-07.md](FINAL-INTEGRATION-CLOSURE-2026-12-07.md) for the final closure record and verification boundaries. Theme Check and full browser/contact end-to-end acceptance remain separate and unverified.

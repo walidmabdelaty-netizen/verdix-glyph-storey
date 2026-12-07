@@ -38,7 +38,7 @@ Because this repository is public, anyone who finds this record can use the prev
 
 ## 4. Shopify and repository source boundary
 
-The connected Shopify development storefront's active theme was identified as **Horizon**. A read-only inspection on 2026-12-07 found 341 files in that active theme and confirmed the presence of all ten NEXT DRAGON custom Liquid sections and both NEXT DRAGON CSS assets.
+The connected Shopify development storefront's active theme was identified as **Horizon**. The initial inventory draft reported 341 files; final reconciliation using Shopify Admin GraphQL pagination and a read-only theme file listing confirmed **495 files** (5,013,484 bytes) across five pages. The final 495-file result supersedes the earlier incomplete count. All ten NEXT DRAGON custom Liquid sections and both NEXT DRAGON CSS assets were confirmed present.
 
 The public repository contains the sanitized NEXT DRAGON-specific source layer: 20 files comprising:
 
@@ -106,3 +106,12 @@ Gate 01 is therefore closed for **reference-model identity, repository separatio
 ## 7. Change record
 
 This closure record is a documentation-only change on `model/next-dragon`. It does not modify the Shopify store, publish a Shopify theme, change customer data, or transfer any theme or brand asset.
+
+
+## 8. Final integration and CI addendum — 2026-12-07
+
+The final source synchronization record is published at [FINAL-INTEGRATION-CLOSURE-2026-12-07.md](FINAL-INTEGRATION-CLOSURE-2026-12-07.md). It records the 495-file Horizon inventory and the 20-file public custom overlay boundary.
+
+The 20 model-specific files were compared against the active Shopify Horizon theme: 13 CSS/Liquid files matched after end-of-file newline normalization; 7 JSON templates were structurally equivalent after removing Shopify's generated header comment. Seven templates parsed as JSON and ten Liquid section schema blocks parsed as JSON.
+
+A read-only GitHub Actions workflow, `.github/workflows/next-dragon-validation.yml`, has been added to validate the exact 20-file inventory, all seven JSON templates, and all ten Liquid schema blocks. This is a static source validation only. It does not run Shopify Theme Check, Liquid runtime validation, browser journeys, or customer form delivery.
