@@ -23,6 +23,8 @@ NEXT DRAGON is a public reference model for prospective customers and B2B compan
 - The customer may choose a Shopify store implementation only, brand identity and digital assets only, or a combined package.
 - The customer is not required to purchase the full package. The final scope is agreed before the remaining implementation and handover work begins.
 
+The delivery sequence uses a **90% reference-model gate**. The final **10% is deliberately held** until the customer chooses the actual engagement scope: Shopify store only, brand and digital assets only, or the complete package. This 90/10 split is a commercial and implementation decision gate; it is not a technical quality score or a claim that current verification proves exactly 90% completion.
+
 The reference model demonstrates a direction and an implementation standard. It is not the customer's deliverable.
 
 ## 3. Customer preview access
