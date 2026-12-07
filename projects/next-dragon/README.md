@@ -19,6 +19,8 @@ The model exists so prospective customers and B2B companies can inspect the work
 
 The customer is not required to select the full package. Any customer implementation is built separately, with a customer-specific Shopify store and an original theme, under an agreed scope and contract.
 
+The delivery model uses a **90% reference-model gate**: the final **10% remains deliberately deferred** until the prospective customer selects the required scope from the options above. This is a commercial and implementation decision gate, not a claim that code completion, QA, or release readiness has been measured and proven at exactly 90%.
+
 ## Customer preview access
 
 **Preview storefront:** https://dev-stores-vsowys0m.myshopify.com/  
