@@ -33,6 +33,24 @@ jobs:
           import sys
           from pathlib import Path
 
+          def strip_shopify_generated_header(source):
+              if not source.startswith("/*"):
+                  return source
+
+              end = source.find("*/")
+              if end == -1:
+                  return source
+
+              header = source[:end + 2]
+              required_markers = (
+                  "IMPORTANT: The contents of this file are auto-generated.",
+                  "This file may be updated by the Shopify admin theme editor",
+              )
+              if all(marker in header for marker in required_markers):
+                  return source[end + 2:]
+
+              return source
+
           root = Path("projects/next-dragon/theme")
           expected = {
               "assets/next-dragon-hero-poster.css",
@@ -75,7 +93,8 @@ jobs:
               sys.exit(1)
           for path in templates:
               try:
-                  json.loads(path.read_text(encoding="utf-8"))
+                  source = path.read_text(encoding="utf-8")
+                  json.loads(strip_shopify_generated_header(source))
               except Exception as exc:
                   print(f"FAIL JSON: {path}: {exc}")
                   sys.exit(1)
@@ -88,7 +107,7 @@ jobs:
           for path in sections:
               source = path.read_text(encoding="utf-8")
               matches = re.findall(
-                  r"{%\s*schema\s*%}(.*?){%\s*endschema\s*%}",
+                  r"{%\\s*schema\\s*%}(.*?){%\\s*endschema\\s*%}",
                   source,
                   flags=re.DOTALL,
               )
