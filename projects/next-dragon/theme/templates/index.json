@@ -10,7 +10,8 @@
         "body": "<p>Diving leads the NEXT DRAGON experience, alongside water sports, marine fishing, team training and outdoor exploration. Product and brand references are portfolio demonstrations only.</p>",
         "button_label": "Explore the showcase",
         "button_link": "#nd-categories",
-        "poster_mode": true
+        "poster_mode": true,
+        "brand_logo": "shopify://shop_images/92d348729eb4_a_high_contrast_neon_cyber_logo_design_on_a_black.png"
       }
     },
     "nd_categories": {
@@ -41,7 +42,11 @@
           }
         }
       },
-      "block_order": ["diving", "sports", "outdoor"],
+      "block_order": [
+        "diving",
+        "sports",
+        "outdoor"
+      ],
       "settings": {
         "heading": "Choose your next world.",
         "subheading": "Three connected worlds: diving and marine exploration, sports and teamwear, wilderness and camping."
@@ -78,7 +83,11 @@
           }
         }
       },
-      "block_order": ["diving", "sports", "outdoor"],
+      "block_order": [
+        "diving",
+        "sports",
+        "outdoor"
+      ],
       "settings": {
         "heading": "Explore the product collections",
         "subheading": "A portfolio development catalog with illustrative product concepts and test prices. These demonstrations are not offers for sale.",
@@ -110,7 +119,11 @@
           }
         }
       },
-      "block_order": ["performance", "exploration", "identity"],
+      "block_order": [
+        "performance",
+        "exploration",
+        "identity"
+      ],
       "settings": {
         "accessibility_label": "NEXT DRAGON brand values"
       }
@@ -125,5 +138,11 @@
       }
     }
   },
-  "order": ["nd_hero", "nd_categories", "nd_featured_products", "nd_values", "nd_project_cta"]
+  "order": [
+    "nd_hero",
+    "nd_categories",
+    "nd_featured_products",
+    "nd_values",
+    "nd_project_cta"
+  ]
 }
