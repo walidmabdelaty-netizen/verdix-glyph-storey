@@ -96,7 +96,10 @@
               "blocks": {}
             }
           },
-          "block_order": ["text_LWt8Pz", "text_f9CFLH"]
+          "block_order": [
+            "text_LWt8Pz",
+            "text_f9CFLH"
+          ]
         },
         "email_signup_crihX7": {
           "disabled": true,
@@ -123,6 +126,7 @@
             "display_type": "arrow",
             "label": "Sign up",
             "integrated_button": true,
+            "button_type_preset": "paragraph",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
@@ -131,7 +135,11 @@
           "blocks": {}
         }
       },
-      "block_order": ["group_H6VpwJ", "email_signup_crihX7"],
+      "block_order": [
+        "group_H6VpwJ",
+        "email_signup_crihX7"
+      ],
+      "name": "t:names.footer",
       "settings": {
         "section_width": "page-width",
         "gap": 20,
@@ -216,5 +224,9 @@
       }
     }
   },
-  "order": ["footer_m9NzUG", "verdix_business_contact", "footer_utilities_jLGE8U"]
+  "order": [
+    "footer_m9NzUG",
+    "verdix_business_contact",
+    "footer_utilities_jLGE8U"
+  ]
 }
