@@ -100,7 +100,7 @@ jobs:
               sys.exit(1)
           for path in schema_files:
               source = path.read_text(encoding="utf-8")
-              schemas = re.findall(r"{%\\s*schema\\s*%}(.*?){%\\s*endschema\\s*%}", source, flags=re.DOTALL)
+              schemas = re.findall(r"{%\s*schema\s*%}(.*?){%\s*endschema\s*%}", source, flags=re.DOTALL)
               if len(schemas) != 1:
                   print(f"FAIL schema block count: {path}: {len(schemas)}")
                   sys.exit(1)
