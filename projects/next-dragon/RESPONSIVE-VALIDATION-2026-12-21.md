@@ -82,3 +82,15 @@ Push-triggered runs associated with the three source-sync commits and the valida
 
 The account also displayed a GitHub payment-authorization/billing warning in the owner-provided settings capture. This is a possible explanation for the runner not starting, but the precise cause was not established from the run metadata. CI status remains **INCONCLUSIVE — workflow did not reach test steps**. The owner must restore GitHub Actions availability/billing and obtain a completed run before CI can be accepted.
 
+## Final business identity and policy integration — 2026-12-21
+
+The Shopify theme received an additional committed version, `637cff58a260a6737af8d30e28eeaa48c179d31e`, with eight files awaiting publication. It adds the official Verdix Glyph contact component to the footer and Contact page, changes the copyright label to Verdix Glyph, and links the custom Privacy Policy and Portfolio Terms of Use pages.
+
+The published custom Privacy Policy page was updated and a Portfolio Terms of Use page was created. The Shopify-native Privacy Policy record could not be changed because the connected app lacks `write_legal_policies`. Shopify's store contact email remains the personal Gmail account address; the new official business email is displayed to visitors but is not yet confirmed as the contact form's notification destination.
+
+The final theme source overlay now has 24 approved public files. The repository's workflow has been updated to validate the exact inventory, eight JSON/JSONC files, and thirteen Liquid schema files.
+
+The public root was successfully opened using the retained visitor password `777`; the page identity and Hero heading were confirmed as NEXT DRAGON. The earlier 390px mobile smoke test was against the then-published version and reported no horizontal overflow. The latest committed contact/footer changes have not yet been visually accepted on all three device classes because those changes remain unpublished. The 768px tablet session returned the page accessibility tree but no dependable screenshot/computed layout report. Desktop acceptance after the final contact changes is also open.
+
+The theme has not been published. A completed GitHub Actions pass and Shopify Theme Check remain outstanding. The final acceptance decision and exact owner-side administrative actions are in [FINAL-ACCEPTANCE-AND-INTEGRATION-2026-12-21.md](FINAL-ACCEPTANCE-AND-INTEGRATION-2026-12-21.md).
+
