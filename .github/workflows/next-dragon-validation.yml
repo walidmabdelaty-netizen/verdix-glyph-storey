@@ -24,7 +24,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate source inventory, JSON templates, and Liquid schemas
+      - name: Validate exact public source inventory, JSON and Liquid schemas
         shell: bash
         run: |
           python3 - <<'PY'
@@ -36,25 +36,23 @@ jobs:
           def strip_shopify_generated_header(source):
               if not source.startswith("/*"):
                   return source
-
               end = source.find("*/")
               if end == -1:
                   return source
-
               header = source[:end + 2]
-              required_markers = (
+              markers = (
                   "IMPORTANT: The contents of this file are auto-generated.",
                   "This file may be updated by the Shopify admin theme editor",
               )
-              if all(marker in header for marker in required_markers):
-                  return source[end + 2:]
-
-              return source
+              return source[end + 2:] if all(marker in header for marker in markers) else source
 
           root = Path("projects/next-dragon/theme")
           expected = {
               "assets/next-dragon-hero-poster.css",
               "assets/next-dragon.css",
+              "blocks/footer-copyright.liquid",
+              "blocks/footer-policy-list.liquid",
+              "sections/footer-group.json",
               "sections/next-dragon-cart-showcase.liquid",
               "sections/next-dragon-categories.liquid",
               "sections/next-dragon-collection-showcase.liquid",
@@ -65,6 +63,7 @@ jobs:
               "sections/next-dragon-search-showcase.liquid",
               "sections/next-dragon-test-notice.liquid",
               "sections/next-dragon-values.liquid",
+              "sections/verdix-business-contact.liquid",
               "snippets/header-actions.liquid",
               "templates/404.json",
               "templates/cart.json",
@@ -75,49 +74,39 @@ jobs:
               "templates/search.json",
           }
 
-          actual = {
-              p.relative_to(root).as_posix()
-              for p in root.rglob("*")
-              if p.is_file()
-          }
+          actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
           if actual != expected:
-              missing = sorted(expected - actual)
-              unexpected = sorted(actual - expected)
-              print(f"FAIL inventory: missing={missing}; unexpected={unexpected}")
+              print(f"FAIL inventory: missing={sorted(expected - actual)}; unexpected={sorted(actual - expected)}")
               sys.exit(1)
-          print("PASS inventory: exactly 20 expected custom source files")
+          print("PASS inventory: exactly 24 public model source files")
 
-          templates = sorted((root / "templates").glob("*.json"))
-          if len(templates) != 7:
-              print(f"FAIL templates: expected 7, found {len(templates)}")
+          template_files = sorted((root / "templates").glob("*.json"))
+          if len(template_files) != 7:
+              print(f"FAIL templates: expected 7, found {len(template_files)}")
               sys.exit(1)
-          for path in templates:
+          json_files = template_files + [root / "sections" / "footer-group.json"]
+          for path in json_files:
               try:
-                  source = path.read_text(encoding="utf-8")
-                  json.loads(strip_shopify_generated_header(source))
+                  json.loads(strip_shopify_generated_header(path.read_text(encoding="utf-8")))
               except Exception as exc:
-                  print(f"FAIL JSON: {path}: {exc}")
+                  print(f"FAIL JSON/JSONC: {path}: {exc}")
                   sys.exit(1)
-          print("PASS JSON templates: 7/7 parsed")
+          print("PASS JSON/JSONC: 8/8 parsed")
 
-          sections = sorted((root / "sections").glob("*.liquid"))
-          if len(sections) != 10:
-              print(f"FAIL sections: expected 10, found {len(sections)}")
+          schema_files = sorted((root / "sections").glob("*.liquid")) + sorted((root / "blocks").glob("*.liquid"))
+          if len(schema_files) != 13:
+              print(f"FAIL schema inventory: expected 13, found {len(schema_files)}")
               sys.exit(1)
-          for path in sections:
+          for path in schema_files:
               source = path.read_text(encoding="utf-8")
-              matches = re.findall(
-                  r"{%\s*schema\s*%}(.*?){%\s*endschema\s*%}",
-                  source,
-                  flags=re.DOTALL,
-              )
-              if len(matches) != 1:
-                  print(f"FAIL schema block count: {path}: {len(matches)}")
+              schemas = re.findall(r"{%\\s*schema\\s*%}(.*?){%\\s*endschema\\s*%}", source, flags=re.DOTALL)
+              if len(schemas) != 1:
+                  print(f"FAIL schema block count: {path}: {len(schemas)}")
                   sys.exit(1)
               try:
-                  json.loads(matches[0].strip())
+                  json.loads(schemas[0].strip())
               except Exception as exc:
                   print(f"FAIL schema JSON: {path}: {exc}")
                   sys.exit(1)
-          print("PASS Liquid section schemas: 10/10 parsed")
+          print("PASS Liquid schemas: 13/13 parsed")
           PY
