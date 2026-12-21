@@ -12,6 +12,11 @@
     <div class="nd-hero__poster-media">
       {{ hero_image | image_url: width: 2400 | image_tag: widths: '390, 600, 900, 1200, 1536, 1920, 2400', sizes: '100vw', loading: 'eager', alt: hero_alt, class: 'nd-hero__poster-image' }}
     </div>
+    {% if section.settings.brand_logo != blank %}
+      <div class="nd-hero__brand-mark" aria-hidden="true">
+        {{ section.settings.brand_logo | image_url: width: 900 | image_tag: widths: '240, 360, 540, 720, 900', sizes: '(min-width: 990px) 30vw, 46vw', loading: 'eager', alt: 'NEXT DRAGON logo' }}
+      </div>
+    {% endif %}
     <div class="nd-hero__poster-content">
       {% if section.settings.eyebrow != blank %}
         <p class="nd-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -58,6 +63,11 @@
         {{ hero_image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1600, 1800', sizes: '(min-width: 990px) 58vw, 100vw', loading: 'eager', class: 'nd-hero__image', alt: hero_alt }}
       </div>
     {% endif %}
+    {% if section.settings.brand_logo != blank %}
+      <div class="nd-hero__brand-mark" aria-hidden="true">
+        {{ section.settings.brand_logo | image_url: width: 900 | image_tag: widths: '240, 360, 540, 720, 900', sizes: '(min-width: 990px) 30vw, 46vw', loading: 'eager', alt: 'NEXT DRAGON logo' }}
+      </div>
+    {% endif %}
   </section>
 {% endif %}
 
@@ -66,6 +76,7 @@
   "name": "NEXT DRAGON hero",
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "image_picker", "id": "brand_logo", "label": "NEXT DRAGON logo overlay" },
     { "type": "checkbox", "id": "poster_mode", "label": "Display image as a full-width campaign banner", "default": false },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "DIVE • TRAIN • EXPLORE" },
     { "type": "text", "id": "heading", "label": "Main heading", "default": "Stronger." },
