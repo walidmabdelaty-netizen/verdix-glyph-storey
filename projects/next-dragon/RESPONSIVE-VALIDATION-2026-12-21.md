@@ -94,3 +94,11 @@ The public root was successfully opened using the retained visitor password `777
 
 The theme has not been published. A completed GitHub Actions pass and Shopify Theme Check remain outstanding. The final acceptance decision and exact owner-side administrative actions are in [FINAL-ACCEPTANCE-AND-INTEGRATION-2026-12-21.md](FINAL-ACCEPTANCE-AND-INTEGRATION-2026-12-21.md).
 
+## Public browser metrics — current published version only
+
+A browser session opened the public preview using the retained visitor password and measured the then-published storefront at 390px, 768px and 1440px widths. In all three captures, `document.documentElement.scrollWidth` did not exceed `innerWidth`; no horizontal document overflow was detected.
+
+Important boundary: the captured page still showed the pre-publication footer (copyright label `Verdix-Vg`, no Verdix contact cards, and only the prior Privacy Policy link). This proves that the browser was rendering the current published version, not the newly committed eight-file release. It is therefore a baseline measurement only; it is **not** responsive acceptance of the latest saved changes.
+
+The latest committed theme remains awaiting publication. Visual acceptance of the new circular logo overlay, contact cards, Terms link and updated copyright on mobile/tablet/desktop must be repeated against the published update or an authenticated current-theme preview before this gate is closed.
+
