@@ -1,0 +1,77 @@
+# NEXT DRAGON — Responsive Revision and Verification Record
+
+**Date:** 2026-12-21  
+**Repository:** `walidmabdelaty-netizen/verdix-glyph-storey`  
+**Branch:** `model/next-dragon`  
+**Shopify store:** `dev-stores-vsowys0m.myshopify.com`  
+**Shopify theme:** NEXT DRAGON — `gid://shopify/OnlineStoreTheme/142795538507`
+
+## Purpose
+
+This record documents the final responsive refinement requested for the non-transferable NEXT DRAGON reference model. It records the source change and the checks actually performed. It does not certify a production release.
+
+## Source changes synchronized to the model branch
+
+The following three files were synchronized from the Shopify theme to the public model source layer:
+
+- `projects/next-dragon/theme/assets/next-dragon-hero-poster.css`
+- `projects/next-dragon/theme/sections/next-dragon-hero.liquid`
+- `projects/next-dragon/theme/templates/index.json`
+
+The Hero section now exposes an editable `brand_logo` image-picker setting. The homepage template points this setting to the uploaded NEXT DRAGON circular logo. The existing campaign Hero image, text, button, and page structure are retained.
+
+Responsive styles preserve the logo's black canvas through screen blending and reserve separate text and logo lanes. A dedicated tablet rule targets widths from 750px through 989px. The mobile layout retains its separate image-first presentation below 750px.
+
+GitHub synchronization commits on `model/next-dragon`:
+
+- CSS: `6423b0f835dd3488cc39c3c8b734b3d3b4d370f7`
+- Hero Liquid section: `7c1723193662b67a738c3f3a3689add797ee6d3b`
+- Homepage template: `e98efd2441abf59aa7f698375efc8281970c62ee`
+
+Shopify theme-history commit: `7067d97a612cabc85c90d5add593298c38d72996`. Shopify reports the changed files under `awaitingPublish`; the theme has not been published to storefront visitors.
+
+## Rendered preview captures
+
+Shopify theme preview captures were generated at **390px mobile width** for:
+
+- `/`
+- `/products/cressi-diver-man-one-piece-wetsuit-5-mm`
+- `/collections/diving-water-sports`
+- `/pages/contact`
+- `/cart`
+
+The homepage was also captured at **1440px desktop** and **390px mobile** after the responsive Hero update.
+
+These are rendered screenshot captures, not automated interaction tests. Menu activation, CTA clicks, form submission delivery, and checkout/order behavior were not functionally exercised by the screenshot tool.
+
+## Static checks performed
+
+| Check | Result |
+|---|---|
+| Homepage `templates/index.json` parse | PASS — JSONC parsed |
+| All seven theme template JSONC files | PASS — parsed |
+| Hero Liquid conditional balance | PASS — 13 `if` / 13 `endif` |
+| Hero Liquid schema delimiters | PASS — one open / one close |
+| Hero poster CSS brace balance | PASS — 37 opening / 37 closing |
+| Escaped-newline artifact scan in changed Shopify files | PASS — none found |
+| Tablet responsive rule | PRESENT — 750px–989px |
+| Shopify Theme Check against active Horizon | NOT RUN |
+
+Static checks establish syntax and source structure only; they do not prove complete browser compatibility.
+
+## Explicit limitations and outstanding acceptance
+
+1. **Tablet visual capture remains unverified.** The connected Shopify screenshot tool exposes mobile (390px) and desktop (1440px) captures, but no custom tablet viewport. The 750px–989px layout was reviewed and given a dedicated responsive rule, but it was not visually captured at a real tablet width.
+2. **Public storefront identity remains unverified.** The user reported that the public store URL displayed a wine-demo storefront rather than NEXT DRAGON. An admin theme preview capture is not proof that the public visitor URL now resolves to the NEXT DRAGON theme. No theme publication was performed to try to change that.
+3. **Functional end-to-end tests remain unverified.** Screenshot capture does not test touch interactions, form delivery, or real visitor navigation.
+4. **Shopify Theme Check was not run** in this session.
+
+## Gate decision
+
+**Responsive source refinement: synchronized.**  
+**Mobile rendered preview captures: generated.**  
+**Tablet visual acceptance: OPEN.**  
+**Public storefront/theme alignment: OPEN.**  
+**Publication: NOT AUTHORIZED / NOT PERFORMED.**
+
+NEXT DRAGON should not be marked fully closed or used as a verified public customer preview until the tablet visual check and correct public storefront theme resolution are confirmed. The next commercial theme project remains separate and must not be started from this demo branch.
