@@ -1,12 +1,4 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */{
+{
   "sections": {
     "main": {
       "type": "main-page",
@@ -136,10 +128,26 @@
         "padding-block-start": 32,
         "padding-block-end": 84
       }
+    },
+    "verdix_business_contact": {
+      "type": "verdix-business-contact",
+      "settings": {
+        "display_style": "cards",
+        "heading": "Contact Verdix Glyph",
+        "description": "For independent Shopify store builds, theme development and professional inquiries.",
+        "business_email": "walidabdelatyverdixglyph.msf@gmail.com",
+        "email_label": "Business email",
+        "whatsapp_number": "+201014000611",
+        "whatsapp_label": "WhatsApp Business",
+        "direct_phone": "+201280730797",
+        "phone_label": "Direct call",
+        "footer_note": "Designed, developed and implemented by Verdix Glyph · Walid Abdel Aty, Shopify Developer & Registered Shopify Partner."
+      }
     }
   },
   "order": [
     "main",
-    "form"
+    "form",
+    "verdix_business_contact"
   ]
 }
