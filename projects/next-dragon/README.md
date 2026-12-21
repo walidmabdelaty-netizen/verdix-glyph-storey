@@ -103,3 +103,9 @@ The sanitized NEXT DRAGON overlay was expanded from the historical 20-file basel
 
 Shopify theme-history commit `637cff58a260a6737af8d30e28eeaa48c179d31e` contains the contact, footer, Hero and Contact template changes. The files are awaiting publication; the theme has not yet been published. Preview password `777` remains active. Mobile smoke testing was performed on the currently published version; full visual acceptance of the newly committed version on mobile, tablet and desktop remains open. Theme Check and a completed green GitHub Actions run remain outstanding.
 
+## Exact public source tree and latest CI read-back — 2026-12-21
+
+A recursive GitHub tree inspection at commit `99b754a2bf41dce3d7c49e2f758a0f42ddfa28a9` confirmed exactly **24** files under `projects/next-dragon/theme/`, with no missing or unexpected entries. The updated validation workflow targets this exact set.
+
+The latest Actions run (`50708372984`, run 34) ended before its job executed any steps (`steps: []`, `runner_id: 0`). CI is therefore inconclusive due to runner startup failure; it is not a failed source assertion. The complete verification and release boundaries are in [FINAL-ACCEPTANCE-AND-INTEGRATION-2026-12-21.md](FINAL-ACCEPTANCE-AND-INTEGRATION-2026-12-21.md).
+
