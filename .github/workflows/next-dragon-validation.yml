@@ -84,6 +84,7 @@ jobs:
           if len(template_files) != 7:
               print(f"FAIL templates: expected 7, found {len(template_files)}")
               sys.exit(1)
+
           json_files = template_files + [root / "sections" / "footer-group.json"]
           for path in json_files:
               try:
