@@ -13,6 +13,7 @@
         {% endif %}
       </header>
     {% endif %}
+
     <ul class="verdix-contact__list" role="list">
       {% if section.settings.business_email != blank %}
         <li class="verdix-contact__item">
@@ -60,10 +61,27 @@
     background: var(--color-background);
     border-block: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
   }
-  .verdix-contact__inner { padding-block: clamp(24px, 4vw, 48px); }
-  .verdix-contact__header { margin-block-end: 20px; max-width: 760px; }
-  .verdix-contact__heading { margin: 0; color: var(--color-foreground); }
-  .verdix-contact__description { margin: 8px 0 0; color: var(--color-foreground-muted); line-height: 1.6; }
+
+  .verdix-contact__inner {
+    padding-block: clamp(24px, 4vw, 48px);
+  }
+
+  .verdix-contact__header {
+    margin-block-end: 20px;
+    max-width: 760px;
+  }
+
+  .verdix-contact__heading {
+    margin: 0;
+    color: var(--color-foreground);
+  }
+
+  .verdix-contact__description {
+    margin: 8px 0 0;
+    color: var(--color-foreground-muted);
+    line-height: 1.6;
+  }
+
   .verdix-contact__list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -72,7 +90,11 @@
     padding: 0;
     list-style: none;
   }
-  .verdix-contact__item { min-width: 0; }
+
+  .verdix-contact__item {
+    min-width: 0;
+  }
+
   .verdix-contact__link {
     display: flex;
     align-items: center;
@@ -87,11 +109,17 @@
     text-decoration: none;
     transition: border-color 160ms ease, background-color 160ms ease;
   }
+
   .verdix-contact__link:hover {
     border-color: rgb(var(--color-foreground-rgb) / 0.48);
     background: rgb(var(--color-foreground-rgb) / 0.07);
   }
-  .verdix-contact__link:focus-visible { outline: 3px solid var(--color-foreground); outline-offset: 3px; }
+
+  .verdix-contact__link:focus-visible {
+    outline: 3px solid var(--color-foreground);
+    outline-offset: 3px;
+  }
+
   .verdix-contact__symbol {
     display: grid;
     flex: 0 0 40px;
@@ -105,7 +133,13 @@
     font-weight: 700;
     letter-spacing: 0.02em;
   }
-  .verdix-contact__copy { display: grid; gap: 4px; min-width: 0; }
+
+  .verdix-contact__copy {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+
   .verdix-contact__label {
     color: var(--color-foreground-muted);
     font-size: 0.72rem;
@@ -113,25 +147,54 @@
     letter-spacing: 0.11em;
     text-transform: uppercase;
   }
-  .verdix-contact__value { overflow-wrap: anywhere; font-size: 0.95rem; font-weight: 600; }
+
+  .verdix-contact__value {
+    overflow-wrap: anywhere;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
   .verdix-contact__note {
     margin: 16px 0 0;
     color: var(--color-foreground-muted);
     font-size: 0.8rem;
     line-height: 1.5;
   }
-  .verdix-contact--compact .verdix-contact__inner { padding-block: 24px; }
-  .verdix-contact--compact .verdix-contact__header { margin-block-end: 14px; }
+
+  .verdix-contact--compact .verdix-contact__inner {
+    padding-block: 24px;
+  }
+
+  .verdix-contact--compact .verdix-contact__header {
+    margin-block-end: 14px;
+  }
+
   @media screen and (min-width: 750px) and (max-width: 989px) {
-    .verdix-contact__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .verdix-contact__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
+
   @media screen and (max-width: 749px) {
-    .verdix-contact__list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .verdix-contact__link { min-height: 68px; padding: 14px; }
-    .verdix-contact__value { font-size: 0.9rem; }
+    .verdix-contact__list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .verdix-contact__link {
+      min-height: 68px;
+      padding: 14px;
+    }
+
+    .verdix-contact__value {
+      font-size: 0.9rem;
+    }
   }
+
   @media (prefers-reduced-motion: reduce) {
-    .verdix-contact__link { transition: none; }
+    .verdix-contact__link {
+      transition: none;
+    }
   }
 {% endstylesheet %}
 
