@@ -75,3 +75,10 @@ Static checks establish syntax and source structure only; they do not prove comp
 **Publication: NOT AUTHORIZED / NOT PERFORMED.**
 
 NEXT DRAGON should not be marked fully closed or used as a verified public customer preview until the tablet visual check and correct public storefront theme resolution are confirmed. The next commercial theme project remains separate and must not be started from this demo branch.
+
+## GitHub Actions execution status
+
+Push-triggered runs associated with the three source-sync commits and the validation-record update ended with conclusion `failure`. The latest inspected run had one job, an empty `steps` array, and `runner_id: 0`; therefore no validation step is recorded as having executed. This must not be reported as a failed JSON/schema assertion or as evidence that the changed source itself failed the workflow tests.
+
+The account also displayed a GitHub payment-authorization/billing warning in the owner-provided settings capture. This is a possible explanation for the runner not starting, but the precise cause was not established from the run metadata. CI status remains **INCONCLUSIVE — workflow did not reach test steps**. The owner must restore GitHub Actions availability/billing and obtain a completed run before CI can be accepted.
+
