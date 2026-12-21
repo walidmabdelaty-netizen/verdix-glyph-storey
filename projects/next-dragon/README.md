@@ -92,3 +92,14 @@ The latest responsive source update and its verification boundaries are recorded
 The tablet layout has a dedicated 750px–989px rule, but a rendered tablet-width screenshot was not available from the connected Shopify preview tool. The public storefront URL was also reported to show a different wine-demo storefront, so public visitor access to the NEXT DRAGON theme remains unverified. The Shopify theme-history commit is awaiting publication; no publication was performed. Do not treat the model's responsive or public-preview gate as fully closed until those outstanding checks are completed.
 
 GitHub Actions push runs for this update ended before any job steps executed (the latest job reported an empty step list and `runner_id: 0`). CI is therefore **inconclusive**, not a source-validation failure. The owner-provided GitHub settings capture also shows a payment-authorization warning; whether this caused the runner-start failure is not confirmed. See the responsive validation record for exact evidence.
+
+## Final contact, policy and source integration — 2026-12-21
+
+The public portfolio model now uses the Verdix Glyph business identity and approved customer contact links. The public Contact page and footer show the business email, WhatsApp Business number and direct-call number. The personal account Gmail is not included in the public theme source or model record.
+
+The custom portfolio Privacy Policy page was updated, and a published **Portfolio Terms of Use** page was added. The Shopify-native Privacy Policy record could not be written through the connected app because it lacks the `write_legal_policies` scope. Shopify's current store `contactEmail` also remains the personal Gmail address until the owner changes it in Settings → General; contact-form delivery to the business inbox is not yet confirmed.
+
+The sanitized NEXT DRAGON overlay was expanded from the historical 20-file baseline to **24 source files**. The current file inventory and workflow validation scope are recorded in the updated repository. The final acceptance record is [FINAL-ACCEPTANCE-AND-INTEGRATION-2026-12-21.md](FINAL-ACCEPTANCE-AND-INTEGRATION-2026-12-21.md).
+
+Shopify theme-history commit `637cff58a260a6737af8d30e28eeaa48c179d31e` contains the contact, footer, Hero and Contact template changes. The files are awaiting publication; the theme has not yet been published. Preview password `777` remains active. Mobile smoke testing was performed on the currently published version; full visual acceptance of the newly committed version on mobile, tablet and desktop remains open. Theme Check and a completed green GitHub Actions run remain outstanding.
+
