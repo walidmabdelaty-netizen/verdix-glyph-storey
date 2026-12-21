@@ -105,3 +105,68 @@
   .nd-hero__poster-content .nd-hero__eyebrow { font-size: .78rem; letter-spacing: .16em; }
   .nd-hero__poster-content .nd-hero__body { color: rgb(242 249 255 / .9); font-size: 1rem; line-height: 1.65; }
 }
+
+/* Brand logo overlay: preserve the campaign image and blend the black canvas into the dark hero. */
+.nd-hero__brand-mark {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: clamp(24px, 5vw, 84px);
+  width: min(34vw, 430px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.nd-hero__brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media screen and (max-width: 749px) {
+  .nd-hero__brand-mark {
+    top: 16px;
+    right: 14px;
+    width: min(42vw, 190px);
+    transform: none;
+  }
+}
+
+/* Responsive fit: reserve distinct text and emblem lanes on tablet and desktop. */
+.nd-hero__poster-content {
+  width: min(calc(55% - 20px), 760px);
+  max-width: 760px;
+  margin-inline-start: max(20px, calc((100% - 1440px) / 2));
+  margin-inline-end: auto;
+}
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .nd-hero--poster {
+    min-height: clamp(540px, 68vw, 680px);
+  }
+  .nd-hero__poster-content {
+    width: min(calc(55% - 20px), 530px);
+    padding-block: 60px;
+  }
+  .nd-hero__poster-content .nd-hero__title {
+    max-width: 10ch;
+    font-size: clamp(2rem, 4.8vw, 3.2rem);
+  }
+  .nd-hero__poster-content .nd-hero__body {
+    max-width: 30rem;
+    font-size: .98rem;
+  }
+  .nd-hero__brand-mark {
+    right: clamp(16px, 3vw, 28px);
+    width: min(30vw, 260px);
+  }
+}
+@media screen and (max-width: 749px) {
+  .nd-hero__poster-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}
