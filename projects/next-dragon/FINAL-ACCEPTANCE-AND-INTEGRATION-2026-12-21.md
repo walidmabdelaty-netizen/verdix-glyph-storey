@@ -153,3 +153,17 @@ The workflow now targets the 24-file source set and its schema checks. A complet
 - Run Shopify Theme Check.
 
 NEXT DRAGON is therefore **source-integrated and saved, but not yet release-accepted**. The commercial Shopify Theme Store product remains a separate next project and is not included in this model branch.
+
+## 9. Final repository tree and latest CI read-back
+
+The GitHub tree at commit `99b754a2bf41dce3d7c49e2f758a0f42ddfa28a9` was read recursively. The tree response was not truncated and contained **exactly 24 files** under `projects/next-dragon/theme/`, matching the workflow's expected inventory.
+
+Latest inspected source-validation run:
+- Workflow run: `50708372984` (run number 34)
+- Commit: `99b754a2bf41dce3d7c49e2f758a0f42ddfa28a9`
+- Conclusion: `failure`
+- Job steps: empty
+- Runner ID: `0`
+
+Because no job steps executed, this remains **CI startup failure / inconclusive**, not a source assertion failure. The GitHub billing/payment authorization issue previously displayed in account settings remains the suspected operational cause, not a verified causal diagnosis.
+
