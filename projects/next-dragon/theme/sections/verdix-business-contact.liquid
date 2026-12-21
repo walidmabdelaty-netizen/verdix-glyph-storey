@@ -1,0 +1,155 @@
+{% liquid
+  assign whatsapp_number = section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+%}
+<section class="verdix-contact verdix-contact--{{ section.settings.display_style }}" aria-labelledby="VerdixContactHeading-{{ section.id }}">
+  <div class="verdix-contact__inner page-width">
+    {% if section.settings.heading != blank or section.settings.description != blank %}
+      <header class="verdix-contact__header">
+        {% if section.settings.heading != blank %}
+          <h2 class="verdix-contact__heading" id="VerdixContactHeading-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        {% endif %}
+        {% if section.settings.description != blank %}
+          <p class="verdix-contact__description">{{ section.settings.description | escape }}</p>
+        {% endif %}
+      </header>
+    {% endif %}
+    <ul class="verdix-contact__list" role="list">
+      {% if section.settings.business_email != blank %}
+        <li class="verdix-contact__item">
+          <a class="verdix-contact__link" href="mailto:{{ section.settings.business_email | escape }}" aria-label="Email Verdix Glyph at {{ section.settings.business_email | escape }}">
+            <span class="verdix-contact__symbol" aria-hidden="true">@</span>
+            <span class="verdix-contact__copy">
+              <span class="verdix-contact__label">{{ section.settings.email_label | escape }}</span>
+              <span class="verdix-contact__value">{{ section.settings.business_email | escape }}</span>
+            </span>
+          </a>
+        </li>
+      {% endif %}
+      {% if whatsapp_number != blank %}
+        <li class="verdix-contact__item">
+          <a class="verdix-contact__link" href="https://wa.me/{{ whatsapp_number }}" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp Business chat with Verdix Glyph at {{ section.settings.whatsapp_number | escape }}">
+            <span class="verdix-contact__symbol" aria-hidden="true">WA</span>
+            <span class="verdix-contact__copy">
+              <span class="verdix-contact__label">{{ section.settings.whatsapp_label | escape }}</span>
+              <span class="verdix-contact__value">{{ section.settings.whatsapp_number | escape }}</span>
+            </span>
+          </a>
+        </li>
+      {% endif %}
+      {% if section.settings.direct_phone != blank %}
+        <li class="verdix-contact__item">
+          <a class="verdix-contact__link" href="tel:{{ section.settings.direct_phone | remove: ' ' | remove: '-' | escape }}" aria-label="Call Verdix Glyph at {{ section.settings.direct_phone | escape }}">
+            <span class="verdix-contact__symbol" aria-hidden="true">TEL</span>
+            <span class="verdix-contact__copy">
+              <span class="verdix-contact__label">{{ section.settings.phone_label | escape }}</span>
+              <span class="verdix-contact__value">{{ section.settings.direct_phone | escape }}</span>
+            </span>
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+    {% if section.settings.footer_note != blank %}
+      <p class="verdix-contact__note">{{ section.settings.footer_note | escape }}</p>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .verdix-contact {
+    color: var(--color-foreground);
+    background: var(--color-background);
+    border-block: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
+  }
+  .verdix-contact__inner { padding-block: clamp(24px, 4vw, 48px); }
+  .verdix-contact__header { margin-block-end: 20px; max-width: 760px; }
+  .verdix-contact__heading { margin: 0; color: var(--color-foreground); }
+  .verdix-contact__description { margin: 8px 0 0; color: var(--color-foreground-muted); line-height: 1.6; }
+  .verdix-contact__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .verdix-contact__item { min-width: 0; }
+  .verdix-contact__link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 76px;
+    height: 100%;
+    padding: 16px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.18);
+    border-radius: 12px;
+    color: var(--color-foreground);
+    background: rgb(var(--color-foreground-rgb) / 0.035);
+    text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .verdix-contact__link:hover {
+    border-color: rgb(var(--color-foreground-rgb) / 0.48);
+    background: rgb(var(--color-foreground-rgb) / 0.07);
+  }
+  .verdix-contact__link:focus-visible { outline: 3px solid var(--color-foreground); outline-offset: 3px; }
+  .verdix-contact__symbol {
+    display: grid;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--color-background);
+    background: var(--color-foreground);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .verdix-contact__copy { display: grid; gap: 4px; min-width: 0; }
+  .verdix-contact__label {
+    color: var(--color-foreground-muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  .verdix-contact__value { overflow-wrap: anywhere; font-size: 0.95rem; font-weight: 600; }
+  .verdix-contact__note {
+    margin: 16px 0 0;
+    color: var(--color-foreground-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .verdix-contact--compact .verdix-contact__inner { padding-block: 24px; }
+  .verdix-contact--compact .verdix-contact__header { margin-block-end: 14px; }
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .verdix-contact__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media screen and (max-width: 749px) {
+    .verdix-contact__list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .verdix-contact__link { min-height: 68px; padding: 14px; }
+    .verdix-contact__value { font-size: 0.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .verdix-contact__link { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Verdix Glyph contact",
+  "settings": [
+    { "type": "select", "id": "display_style", "label": "Layout", "options": [{ "value": "cards", "label": "Contact cards" }, { "value": "compact", "label": "Compact footer" }], "default": "cards" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Contact Verdix Glyph" },
+    { "type": "text", "id": "description", "label": "Description", "default": "For independent Shopify store builds, theme development and professional inquiries." },
+    { "type": "text", "id": "business_email", "label": "Business email", "default": "walidabdelatyverdixglyph.msf@gmail.com" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Business email" },
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp Business number", "default": "+201014000611" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp label", "default": "WhatsApp Business" },
+    { "type": "text", "id": "direct_phone", "label": "Direct call number", "default": "+201280730797" },
+    { "type": "text", "id": "phone_label", "label": "Phone label", "default": "Direct call" },
+    { "type": "text", "id": "footer_note", "label": "Footer note", "default": "Designed, developed and implemented by Verdix Glyph · Walid Abdel Aty, Shopify Developer & Registered Shopify Partner." }
+  ],
+  "presets": [{ "name": "Verdix Glyph contact" }]
+}
+{% endschema %}
