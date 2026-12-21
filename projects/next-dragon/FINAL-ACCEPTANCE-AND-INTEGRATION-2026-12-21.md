@@ -167,7 +167,7 @@ Latest inspected source-validation run:
 
 Because no job steps executed, this remains **CI startup failure / inconclusive**, not a source assertion failure. The GitHub billing/payment authorization issue previously displayed in account settings remains the suspected operational cause, not a verified causal diagnosis.
 
-## 10. Current branch-head verification
+## 10. Exact source-tree verification snapshot
 
-After the final documentation updates, the current branch head is `32611ce1b93e0746e0039c81470813f9d95cf27f`. Its recursive Git tree (`5d1027644a0700e99411efc1d6d9507fa18e66fe`) was not truncated and again contained exactly **24** files under `projects/next-dragon/theme/`. The 24-path list matched the validation workflow inventory.
+At verification snapshot commit `32611ce1b93e0746e0039c81470813f9d95cf27f`, the recursive Git tree (`5d1027644a0700e99411efc1d6d9507fa18e66fe`) was not truncated and contained exactly **24** files under `projects/next-dragon/theme/`. The 24-path list matched the validation workflow inventory. Subsequent commits in this sequence updated documentation only, not the theme source inventory.
 
